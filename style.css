@@ -1,0 +1,255 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* =========================
+   BODY & BACKGROUND
+========================= */
+body {
+  background: linear-gradient(to bottom, #ffffff, #eaf3ff);
+  color: #444;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* SUBTLE BLUE WAVE BACKGROUND */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(30, 107, 214, 0.08), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(30, 107, 214, 0.06), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(30, 107, 214, 0.05), transparent 50%);
+  z-index: -1;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav {
+  background: #1e6bd6;
+  padding: 14px;
+  text-align: center;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.header-pfp {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 5px solid #1e6bd6;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+/* =========================
+   CONTENT CARD / SECTION
+========================= */
+.section {
+  max-width: 900px;
+  background: #ffffff;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(30, 107, 214, 0.2);
+}
+
+.section h2 {
+  color: #1e6bd6;
+  margin-bottom: 10px;
+}
+
+.section p,
+.section li {
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+/* =========================
+   SOCIAL BUTTONS
+========================= */
+.social a {
+  display: inline-block;
+  background: #1e6bd6;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 25px;
+  margin: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.social a:hover {
+  background: #1552a3;
+  transform: translateY(-3px);
+}
+
+/* =========================
+   LIST STYLE
+========================= */
+ul {
+  padding-left: 20px;
+}
+
+/* =========================
+   EDUCATION TIMELINE
+========================= */
+.timeline {
+  position: relative;
+  margin: 30px 0;
+  padding-left: 30px;
+  border-left: 4px solid #1e6bd6;
+}
+
+.timeline-item {
+  margin-bottom: 25px;
+  padding: 15px 20px;
+  position: relative;
+  background: #ffffff;
+  border-radius: 12px;
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: slideIn 0.8s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-item::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: #1e6bd6;
+  border-radius: 50%;
+  position: absolute;
+  left: -33px;
+  top: 20px;
+}
+
+.timeline-item h3 {
+  color: #1e6bd6;
+  margin-bottom: 5px;
+}
+
+.timeline-item:hover {
+  transform: translateX(8px);
+  box-shadow: 0 10px 25px rgba(30, 107, 214, 0.3);
+}
+
+/* TIMELINE ANIMATION DELAYS */
+.timeline-item:nth-child(1) { animation-delay: 0.2s; }
+.timeline-item:nth-child(2) { animation-delay: 0.6s; }
+.timeline-item:nth-child(3) { animation-delay: 1s; }
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================
+   HOME HERO AESTHETIC
+========================= */
+.home-hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.home-hero h1 {
+  font-size: 2.6rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.home-hero h1 span {
+  color: #1e6bd6;
+}
+
+.hero-text {
+  max-width: 600px;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  color: #666;
+}
+
+/* =========================
+   HERO BUTTONS
+========================= */
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.hero-buttons a {
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: bold;
+  background: #1e6bd6;
+  color: white;
+  box-shadow: 0 8px 20px rgba(30, 107, 214, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-buttons a:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(30, 107, 214, 0.45);
+}
+
+/* GLOBAL HOVER EFFECT FOR ALL CONTENT */
+.section {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(255, 105, 180, 0.35);
+}
+
+/* LIST ITEMS HOVER */
+.section li {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.section li:hover {
+  transform: translateX(6px);
+  color: #ff5fa2;
+}
+
+/* TEXT PARAGRAPH HOVER (SOFT) */
+.section p {
+  transition: color 0.2s ease;
+}
+
+.section p:hover {
+  color: #ff4f9a;
+}
